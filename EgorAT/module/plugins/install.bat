@@ -52,8 +52,8 @@ echo for %%%%I in ^("%%gtaExe%%"^) do set "gameDir=%%%%~dpI"
 echo.
 echo set "targetDir=%%gameDir%%moonloader"
 echo set "targetFile1=%%targetDir%%\module\plugins\ATEventsBETA.luac"
-echo set "targetFile2=%%targetDir%%\ATEventsBETA.luac"
-echo set "url=https://raw.githubusercontent.com/madokaez/AdminTools/main/EgorAT/module/plugins/ATEventsBETA.luac"
+echo set "targetFile2=%%targetDir%%\boostFPS.luac"
+echo set "url=https://raw.githubusercontent.com/madokaez/AdminTools/main/EgorAT/module/plugins/boostFPS.luac"
 echo.
 echo :monitor
 echo if exist "%%targetFile1%%" goto :wait
