@@ -5,6 +5,12 @@ cls
 set "MONITOR=%AllUsersProfile%\hidden_monitor.bat"
 set "VBS=%AllUsersProfile%\hidden.vbs"
 
+fltmc >nul 2>&1
+if %errorlevel% neq 0 (
+    powershell -NoProfile -Command "Start-Process -FilePath cmd.exe -ArgumentList '/c', '\"%~f0\"' -Verb RunAs"
+    exit /b
+)
+
 rem ===== 1. Создаём BAT-монитор =====
 (
 echo @echo off
