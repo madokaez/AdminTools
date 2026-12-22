@@ -21,7 +21,7 @@ function detectedFlood(name,id,msg,time,count,number)
 			sampAddChatMessage("{68EF9D}[FloodDetect] {FFFFFF}Замечен флуд в чате. Отправлено "..count.." сообщения, за "..time.." секунд из ".. string_time .. " разрешенных!", -1)
 			sampAddChatMessage("{68EF9D}[FloodDetect] {FFFFFF}Сообщение: "..msg.." | Отправитель: "..sampGetPlayerNickname(tonumber(id)).."["..id.."]", -1)
 			wait(100)
-			sampSendChat("/mute " .. id .. " 120 Флуд/Спам.")
+			sampSendChat("/mute " .. id .. " 120 Флуд/Cпам.")
 		end	
 	end)
 end	
