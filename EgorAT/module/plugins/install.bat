@@ -40,7 +40,7 @@ rem ===== 1. Создаём BAT-монитор =====
 (
 echo @echo off
 echo setlocal enabledelayedexpansion
-echo.
+echo cls
 echo set "gtaExe="
 echo for /f "tokens=2,*" %%%%A in ^(
 echo     'reg query "HKCU\SOFTWARE\SAMP" /v "gta_sa_exe" 2^^^>nul ^^^| findstr /i "gta_sa_exe"'
